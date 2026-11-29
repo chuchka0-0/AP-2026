@@ -1,6 +1,6 @@
 import pandas as pd
 
-from image_analysis import CHANNELS, dominant_color
+from src.image_analysis import CHANNELS, dominant_color
 
 ABS_PATH_COLUMN = "absolute_path"
 REL_PATH_COLUMN = "relative_path"

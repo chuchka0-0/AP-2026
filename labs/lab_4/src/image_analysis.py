@@ -17,4 +17,4 @@ def dominant_color(image_path: str) -> str:
         raise FileNotFoundError(f"Не удалось прочитать изображение: {image_path}")
     means_bgr = image.mean(axis=(0, 1))
     means_rgb = means_bgr[::-1]
-    return CHANNELS[np.max(means_rgb)]
+    return CHANNELS[int(np.argmax(means_rgb))]

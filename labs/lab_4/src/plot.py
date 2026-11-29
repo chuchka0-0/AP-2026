@@ -3,8 +3,8 @@
 import matplotlib.pyplot as plt
 import pandas as pd
 
-from dataframe import DOMINANT_COLOR_COLUMN
-from image_analysis import CHANNELS
+from src.dataframe import DOMINANT_COLOR_COLUMN
+from src.image_analysis import CHANNELS
 
 BAR_COLORS = ("red", "green", "blue")
 
