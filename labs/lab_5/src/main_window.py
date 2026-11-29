@@ -1,10 +1,8 @@
-"""Окно для просмотра датасета из лабораторной работы №2."""
-
 import os
 import sys
 
 from PyQt5.QtCore import Qt
-from PyQt5.QtGui import QPixmap
+from PyQt5.QtGui import QPainter, QPixmap
 from PyQt5.QtWidgets import (
     QFileDialog,
     QHBoxLayout,
@@ -29,6 +27,8 @@ class MainWindow(QWidget):
         super().__init__()
         self.setWindowTitle("Просмотр датасета")
         self.resize(700, 600)
+        self.background = QPixmap(
+        os.path.join(os.path.dirname(__file__), "background.jpg"))
 
         self.iterator = None
         self.history: list = []
@@ -174,3 +174,15 @@ class MainWindow(QWidget):
         """Подгоняет изображение при изменении размера окна."""
         super().resizeEvent(event)
         self.update_image()
+
+    def paintEvent(self, event) -> None:
+        """Рисует фоновое изображение на всё окно."""
+        if self.background.isNull():
+            return
+        painter = QPainter(self)
+        scaled = self.background.scaled(
+            self.size(), Qt.KeepAspectRatioByExpanding, Qt.SmoothTransformation
+        )
+        x = (self.width() - scaled.width()) // 2
+        y = (self.height() - scaled.height()) // 2
+        painter.drawPixmap(x, y, scaled)
