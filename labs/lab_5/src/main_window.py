@@ -20,7 +20,7 @@ from lab_2.path_iterator import PathIterator
 
 
 class MainWindow(QWidget):
-    """Главное окно: выбор датасета и листание изображений."""
+    """Главное окно: выбор датасета и листание(?) изображений."""
 
     def __init__(self) -> None:
         """Создаёт окно и все элементы интерфейса."""
@@ -28,7 +28,8 @@ class MainWindow(QWidget):
         self.setWindowTitle("Просмотр датасета")
         self.resize(700, 600)
         self.background = QPixmap(
-        os.path.join(os.path.dirname(__file__), "background.jpg"))
+            os.path.join(os.path.dirname(__file__), "background.jpg")
+        )
 
         self.iterator = None
         self.history: list = []
